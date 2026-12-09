@@ -1,0 +1,31 @@
+# AGENTS.md — SigmaOS-apt-rdepends
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
+
+## Rules
+
+- No unsafe code (`#![forbid(unsafe_code)]`).
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Single `main` branch; feature branches only for work needing tests.
+- Tests follow AAA pattern.
+- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+
+## Component notes
+
+- `apt-rdepends`-compatible recursive dependency walker: deb822
+  `apt-cache dumpavail`/`apt-cache show` stanza parsing, dependency-field
+  grammar (comma entries, `|` alternatives, `(version)` constraints,
+  `[arch]`/`<profile>` qualifiers, `:any`/`:native` suffixes), BFS graph
+  walk with cycle marking, `-r` reverse index, `-f/--follow` relation
+  selection (pre-depends/depends/recommends/suggests/conflicts/breaks/
+  enhances/provides), `--depth` limit, `Provides:` virtual resolution,
+  `--avail FILE` offline data source (default `apt-cache dumpavail`).

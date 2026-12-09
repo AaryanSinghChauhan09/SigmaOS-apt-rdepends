@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-apt-rdepends"
+tier = 2
+stability = "implemented"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "apt-rdepends(1)-compatible recursive dependency walker"
+upstream = []
+
+[contract]
+provides = ["component"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "10 unit tests + CLI smoke tests; cargo test green"
+next_milestone = "installed-status checking via dpkg status, --state-follow"
