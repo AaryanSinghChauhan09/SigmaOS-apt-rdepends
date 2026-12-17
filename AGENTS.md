@@ -29,3 +29,7 @@ cargo fmt --check
   selection (pre-depends/depends/recommends/suggests/conflicts/breaks/
   enhances/provides), `--depth` limit, `Provides:` virtual resolution,
   `--avail FILE` offline data source (default `apt-cache dumpavail`).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-apt-rdepends-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
