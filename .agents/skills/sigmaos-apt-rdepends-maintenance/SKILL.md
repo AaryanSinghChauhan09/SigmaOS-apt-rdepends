@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apt-rdepends-maintenance
-description: Maintain SigmaOS-apt-rdepends (system): apt-rdepends(1)-compatible recursive dependency walker
+description: "Maintain SigmaOS-apt-rdepends (system): apt-rdepends(1)-compatible recursive dependency walker"
 ---
 
 # SigmaOS-apt-rdepends Maintenance & Parity Skill
