@@ -20,6 +20,17 @@ apt-rdepends -f depends,recommends -d 3 bash
 apt-rdepends --avail=pools.txt bash   # offline data source
 ```
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-apt-rdepends_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS
+Debian overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
+installs as `/usr/bin/sigmaos-apt-rdepends` — deliberately **not**
+`/usr/bin/apt-rdepends` — so it cannot collide with devscripts. Depends:
+`apt` (queries `apt-cache`). `tests/build-deb.sh` verifies the package.
+Flags: `--debug`, `--output=DIR`, `--version=VER` (default `0.1.0-1`
+from `Cargo.toml`).
+
 ## Build & Test
 
 ```sh

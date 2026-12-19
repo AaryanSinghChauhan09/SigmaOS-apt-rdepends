@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-apt-rdepends` code, manifests, tests,
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `component`
 - **Depends On:** None declared
-- **Test Evidence:** 10 unit tests + CLI smoke tests; cargo test green
+- **Test Evidence:** 10 unit tests + CLI smoke tests; cargo test green; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-apt-rdepends` (never `/usr/bin/apt-rdepends`, devscripts collision); Depends: apt
 - **Next Milestone:** installed-status checking via dpkg status, --state-follow
 
 ## 2. Source of Truth
