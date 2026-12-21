@@ -8,7 +8,7 @@ description = "apt-rdepends(1)-compatible recursive dependency walker"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["apt-rdepends", "sigmaos-apt-rdepends"]
 depends_on = []
 
 [maturity]
