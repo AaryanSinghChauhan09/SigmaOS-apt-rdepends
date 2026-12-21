@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `apt-rdepends`, `sigmaos-apt-rdepends`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
