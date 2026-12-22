@@ -6,7 +6,7 @@ apt-rdepends(1)-compatible recursive dependency walker
 
 SigmaOS-apt-rdepends is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `apt-rdepends`, `sigmaos-apt-rdepends`
 
 **Depends on:** (none)
 
