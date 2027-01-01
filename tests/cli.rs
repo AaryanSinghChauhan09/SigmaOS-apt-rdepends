@@ -95,3 +95,30 @@ fn help_exits_zero() {
     assert!(out.status.success());
     assert!(String::from_utf8(out.stdout).unwrap().contains("usage:"));
 }
+
+#[test]
+fn version_and_json_output_work() {
+    // Arrange
+    let dir = std::env::temp_dir().join(format!("ard-json-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let avail = write_avail(&dir);
+
+    // Act
+    let ver = Command::new(env!("CARGO_BIN_EXE_apt-rdepends"))
+        .arg("--version")
+        .output()
+        .unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_apt-rdepends"))
+        .args(["--json", &format!("--avail={}", avail.display()), "bash"])
+        .output()
+        .unwrap();
+
+    // Assert
+    assert!(ver.status.success());
+    assert!(String::from_utf8_lossy(&ver.stdout).contains("apt-rdepends"));
+    assert!(out.status.success());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("\"nodes\":["));
+    assert!(stdout.contains("\"package\":\"bash\""));
+    std::fs::remove_dir_all(&dir).ok();
+}

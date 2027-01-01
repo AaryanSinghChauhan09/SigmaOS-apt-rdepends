@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
+#![deny(clippy::all)]
 //! apt-rdepends — recursive dependency walker over apt-cache output.
 
 use std::env;
@@ -19,11 +20,18 @@ const USAGE: &str = "usage: apt-rdepends [options] <package>...\n\
 \x20      --no-provides    do not resolve virtual Provides names\n\
 \x20      --avail=FILE     read apt-cache dumpavail output from FILE\n\
 \x20                        (default: run `apt-cache dumpavail`)\n\
-\x20  -h, --help           this help\n";
+\x20      --json           emit machine-readable JSON output\n\
+\x20  -h, --help           this help\n\
+\x20  -V, --version        print version\n";
+
+fn json_escape(s: &str) -> String {
+    format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
+}
 
 fn main() -> ExitCode {
     let mut opts = WalkOpts::default();
     let mut avail_file: Option<PathBuf> = None;
+    let mut json = false;
     let mut pkgs: Vec<String> = Vec::new();
 
     let args: Vec<String> = env::args().skip(1).collect();
@@ -33,6 +41,11 @@ fn main() -> ExitCode {
         if a == "-h" || a == "--help" {
             print!("{USAGE}");
             return ExitCode::SUCCESS;
+        } else if a == "-V" || a == "--version" {
+            println!("apt-rdepends {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        } else if a == "--json" {
+            json = true;
         } else if a == "-r" || a == "--reverse" {
             opts.reverse = true;
         } else if a == "-f" || a == "--follow" {
@@ -96,7 +109,33 @@ fn main() -> ExitCode {
 
     match walk(&db, &pkgs, &opts) {
         Ok(nodes) => {
-            print!("{}", render(&nodes));
+            if json {
+                let items: Vec<String> = nodes
+                    .iter()
+                    .map(|n| {
+                        let ver = n
+                            .version
+                            .as_deref()
+                            .map(json_escape)
+                            .unwrap_or_else(|| "null".to_string());
+                        let via: Vec<String> = n
+                            .via
+                            .iter()
+                            .map(|r| json_escape(&format!("{r:?}")))
+                            .collect();
+                        format!(
+                            "{{\"package\":{},\"version\":{ver},\"depth\":{},\"via\":[{}],\"repeated\":{}}}",
+                            json_escape(&n.name),
+                            n.depth,
+                            via.join(","),
+                            n.repeated
+                        )
+                    })
+                    .collect();
+                println!("{{\"nodes\":[{}]}}", items.join(","));
+            } else {
+                print!("{}", render(&nodes));
+            }
             ExitCode::SUCCESS
         }
         Err(ArdError::UnknownPackage(p)) => {
