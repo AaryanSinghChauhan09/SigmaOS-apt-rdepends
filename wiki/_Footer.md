@@ -1,0 +1,1 @@
+**SigmaOS-apt-rdepends** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-apt-rdepends) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-apt-rdepends/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
