@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [apt-rdepends_Wiki](apt-rdepends_Wiki.md) — SigmaOS-apt-rdepends Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-apt-rdepends — Development Plan
 
 ## Fleet
 
